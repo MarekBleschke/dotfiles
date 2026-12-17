@@ -32,9 +32,13 @@
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
 "brew-cask:google-chrome" = "latest"
 
-# `tobi/try` doesn't publish Homebrew API metadata, so we need to install it using brew directly.
 [bootstrap.hooks.post-packages]
-run = ["brew tap tobi/try https://github.com/tobi/try", "brew install try"]
+run = [
+    # `tobi/try` doesn't publish Homebrew API metadata, so install it using brew directly.
+    "brew tap tobi/try https://github.com/tobi/try",
+    "brew install try",
+    '/bin/sh "{{ config_root }}/cron/install.sh"',
+]
 
 [settings]
 dotfiles.root = "~/.dotfiles"
