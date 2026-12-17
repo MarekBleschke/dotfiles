@@ -10,8 +10,6 @@ return {
       "hadolint",
       "jdtls",
       "json-lsp",
-      "kotlin-lsp",
-      "ktlint",
       "lua-language-server",
       "markdown-toc",
       "markdownlint-cli2",
