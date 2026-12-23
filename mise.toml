@@ -1,44 +1,35 @@
 [bootstrap.packages]
-"brew:bat" = "latest"
-"brew:fd" = "latest"
-"brew:fzf" = "latest"
-"brew:gh" = "latest"
-"brew:git" = "latest"
-"brew:herdr" = "latest"
-"brew:jq" = "latest"
-"brew:lazygit" = "latest"
-"brew:mise" = "latest"
-"brew:neovim" = "latest"
-"brew:pipx" = "latest"
-"brew:ripgrep" = "latest"
-"brew:tree" = "latest"
-"brew:vim" = "latest"
-"brew:uv" = "latest"
-"brew:wget" = "latest"
-"brew:wrk" = "latest"
-"brew:opencode" = "latest"
-"brew:podman" = "latest"
-"brew:gnupg" = "latest"
-"brew:starship" = "latest"
-"brew:tmux" = "latest"
-"brew:zoxide" = "latest"                             # better cd
-"brew:eza" = "latest"                                # better ls
-"brew:hunk" = "latest"
-"brew-cask:ghostty" = "latest"
-"brew-cask:karabiner-elements" = "latest"
-"brew-cask:font-hack-nerd-font" = "latest"
-"brew-cask:obsidian" = "latest"
-"brew-cask:localsend" = "latest"
-"brew-cask:font-jetbrains-mono-nerd-font" = "latest"
-"brew-cask:google-chrome" = "latest"
+"apt:eza" = { os = "linux" }
+"apt:gnupg" = { os = "linux" }
+"apt:pipx" = { os = "linux" }
+"apt:tree" = { os = "linux" }
+"apt:vim" = { os = "linux" }
+"apt:wget" = { os = "linux" }
+"apt:wrk" = { os = "linux" }
+
+"brew:eza" = { os = "macos" }
+"brew:git" = { os = "macos" }
+"brew:gnupg" = { os = "macos" }
+"brew:pipx" = { os = "macos" }
+"brew:podman" = { os = "macos" }
+"brew:tree" = { os = "macos" }
+"brew:vim" = { os = "macos" }
+"brew:wget" = { os = "macos" }
+"brew:wrk" = { os = "macos" }
+"brew-cask:ghostty" = { os = "macos" }
+"brew-cask:karabiner-elements" = { os = "macos" }
+"brew-cask:font-hack-nerd-font" = { os = "macos" }
+"brew-cask:obsidian" = { os = "macos" }
+"brew-cask:localsend" = { os = "macos" }
+"brew-cask:font-jetbrains-mono-nerd-font" = { os = "macos" }
+"brew-cask:google-chrome" = { os = "macos" }
 
 [bootstrap.hooks.post-packages]
-run = [
-    # `tobi/try` doesn't publish Homebrew API metadata, so install it using brew directly.
-    "brew tap tobi/try https://github.com/tobi/try",
-    "brew install try",
-    '/bin/sh "{{ config_root }}/cron/install.sh"',
-]
+# try's tapped formula is installed directly on Macs.
+run = 'if [ "$(uname -s)" = Darwin ]; then brew tap tobi/try https://github.com/tobi/try && brew install try; fi'
+
+[bootstrap.hooks.post-tools]
+run = 'if [ "$(uname -s)" = Darwin ]; then /bin/sh "{{ config_root }}/cron/install.sh"; fi'
 
 [settings]
 dotfiles.root = "~/.dotfiles"
@@ -47,6 +38,7 @@ dotfiles.default_mode = "symlink"
 [dotfiles]
 "~/.dotfiles" = "~/workspace/dotfiles"
 "~/.config/mise/config.toml" = "~/workspace/dotfiles/mise/config.toml"
+"~/.config/mise/mise.lock" = "mise/mise.lock"
 "~/.zshrc" = "zsh/zshrc"
 "~/.config/shell/" = "zsh/shell"
 "~/.config/nvim" = "neovim/nvim"

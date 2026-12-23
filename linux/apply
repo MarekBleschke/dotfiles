@@ -17,19 +17,30 @@ fi
 # Read the Linux manifest without loading the enclosing macOS bootstrap.
 export MISE_OVERRIDE_CONFIG_FILENAMES=workstation.mise.toml
 export MISE_TRUSTED_CONFIG_PATHS="$profile"
+
+# Retire the earlier Linux-only mise manifest if this profile created its link.
+legacy_config="$HOME/.config/mise/conf.d/workstation-tools.toml"
+if [[ -L "$legacy_config" ]]; then
+  case "$(readlink -- "$legacy_config")" in
+    "$profile/tools.toml"|"$HOME"/.local/share/workstation-dotfiles/*/linux/tools.toml)
+      rm -- "$legacy_config"
+      printf 'Removed %s\n' "$legacy_config"
+      ;;
+  esac
+fi
+
 # Mise applies its own config first. Check all targets for conflicts before it writes.
 mise dotfiles apply --dry-run --yes >/dev/null
 mise dotfiles apply --yes
 
-# Ubuntu installs these tools under alternate names.
-mkdir -p "$HOME/.local/bin"
+# Remove the aliases previously created for Ubuntu's bat and fd packages.
 for pair in bat:batcat fd:fdfind; do
   name=${pair%:*}
   ubuntu_name=${pair#*:}
   target="$HOME/.local/bin/$name"
-  if ! command -v "$name" >/dev/null && [[ -x "/usr/bin/$ubuntu_name" && ! -e "$target" && ! -L "$target" ]]; then
-    ln -s "/usr/bin/$ubuntu_name" "$target"
-    printf 'Created %s\n' "$target"
+  if [[ -L "$target" && $(readlink -- "$target") == "/usr/bin/$ubuntu_name" ]]; then
+    rm -- "$target"
+    printf 'Removed %s\n' "$target"
   fi
 done
 

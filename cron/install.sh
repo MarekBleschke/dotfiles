@@ -16,7 +16,7 @@ if ! LC_ALL=C crontab -l >"$current" 2>"$errors"; then
     esac
 fi
 
-uv_job='0 12 * * 1 /opt/homebrew/bin/uv cache prune # dotfiles:uv-cache-prune'
+uv_job='0 12 * * 1 /opt/homebrew/bin/mise exec -- uv cache prune # dotfiles:uv-cache-prune'
 awk -v uv_job="$uv_job" '
     /^[[:blank:]]*[^#[:blank:]].*[[:blank:]]# dotfiles:uv-cache-prune[[:blank:]]*$/ {
         if (!found) print uv_job

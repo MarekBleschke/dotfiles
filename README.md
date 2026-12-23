@@ -25,4 +25,8 @@ cd dotfiles
 
 Run `./linux/apply` as your regular user after installing the workstation packages and mise. The Linux manifest reuses the shared shell, Starship, tmux, Neovim, and OpenCode configuration. It includes a Zsh startup file that runs without Oh My Zsh, plus local copies of LazyVim's writable state files.
 
-The workstation Ansible playbook installs the Ubuntu tools and applies a committed revision of this profile. When applying it by hand, run `mise install node aqua:anomalyco/opencode aqua:astral-sh/uv aqua:tree-sitter/tree-sitter` from your home directory. Node and Tree-sitter are used by the shared Neovim setup. Zsh makes mise shims available over noninteractive SSH. Project runtimes are installed from the project's own mise configuration with `mise install`.
+The workstation Ansible playbook reads the APT entries in `[bootstrap.packages]`, installs Ruby for the Linux `try` gem, and applies this profile. For a manual install, run `mise bootstrap packages apply --manager apt` from the trusted checkout, then `./linux/apply` and `mise -C "$HOME" install --locked`. The Mac keeps its Homebrew installation of `try`.
+
+## Shared CLI versions
+
+`mise/config.toml` pins the same developer tools on macOS and Ubuntu, including Claude Code, Codex CLI, and OpenCode. `mise/mise.lock` records the macOS ARM64 and Linux x64 builds. After changing a pin, refresh it with `mise lock --platform linux-x64,macos-arm64` from your home directory with the profile applied. Keep the existing lockfile format while the Mac uses mise 2026.11. Zsh makes mise shims available over noninteractive SSH on Linux. Project mise files select the versions needed by each project. Sign in to the agent CLIs on each machine as needed.
