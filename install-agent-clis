@@ -1,0 +1,47 @@
+#!/bin/sh
+set -eu
+
+repo=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+cd "$HOME"
+
+installer=$(mktemp)
+trap 'rm -f -- "$installer"' EXIT
+export PATH="$HOME/.local/bin:$PATH"
+
+if [ ! -x "$HOME/.local/bin/claude" ]; then
+  curl -fsSL --retry 3 https://claude.ai/install.sh -o "$installer"
+  bash "$installer" latest
+  test -x "$HOME/.local/bin/claude"
+  printf 'Installed native Claude Code\n'
+fi
+
+# Keep existing Homebrew installations on macOS, where Codex can update its cask.
+if [ ! -x "$HOME/.local/bin/codex" ]; then
+  if [ "$(uname -s)" != Darwin ] || { [ ! -x /opt/homebrew/bin/codex ] && [ ! -x /usr/local/bin/codex ]; }; then
+    curl -fsSL --retry 3 https://chatgpt.com/codex/install.sh -o "$installer"
+    CODEX_NON_INTERACTIVE=1 sh "$installer"
+    test -x "$HOME/.local/bin/codex"
+    printf 'Installed native Codex CLI\n'
+  fi
+fi
+
+# Remove only versions previously installed by this profile.
+for tool in aqua:anthropics/claude-code@2.1.357 aqua:openai/codex@0.180.0 \
+  aqua:herdrdev/herdr@0.9.3 aqua:anomalyco/opencode@2.0.20; do
+  if mise where "$tool" >/dev/null 2>&1; then
+    mise uninstall --yes "$tool"
+    printf 'Removed %s\n' "$tool"
+  fi
+done
+
+# Remove old config symlinks created by this checkout and preserve local files.
+for config in opencode/opencode.json herdr/config.toml herdr-app/settings.json herdr-app/keys.json; do
+  link="$HOME/.config/$config"
+  [ -L "$link" ] || continue
+  case "$(readlink "$link")" in
+    "$repo/$config"|"$repo/linux/../$config"|"$HOME/.dotfiles/$config")
+      rm -- "$link"
+      printf 'Removed %s\n' "$link"
+      ;;
+  esac
+done

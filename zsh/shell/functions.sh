@@ -8,7 +8,7 @@ tdl() {
 
   local current_dir="${PWD}"
   local editor_pane ai_pane terminal_pane
-  local ai="${*:-opencode}"
+  local ai="${*:-claude}"
 
   # Use TMUX_PANE for the pane we're running in (stable even if active window changes)
   editor_pane="$TMUX_PANE"
@@ -30,7 +30,7 @@ tdl() {
   tmux send-keys -t "$editor_pane" "$EDITOR ." C-m
 }
 
-# Create a Tmux Dev Square layout with editor, diff watch, terminal, and opencode
+# Create a Tmux Dev Square layout with editor, diff watch, terminal, and an AI CLI
 # Usage: tds <ai harness>
 tds() {
   [[ -z $TMUX ]] && {
@@ -40,7 +40,7 @@ tds() {
 
   local current_dir="${PWD}"
   local editor_pane diff_pane terminal_pane ai_pane
-  local ai="${*:-opencode}"
+  local ai="${*:-claude}"
 
   editor_pane="$TMUX_PANE"
 

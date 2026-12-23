@@ -7,7 +7,6 @@
 "~/.config/tmux/tmux.conf" = "../tmux/tmux.conf"
 "~/.config/mise/config.toml" = "../mise/config.toml"
 "~/.config/mise/mise.lock" = "../mise/mise.lock"
-"~/.config/opencode/opencode.json" = "../opencode/opencode.json"
 "~/.config/nvim/init.lua" = "../neovim/nvim/init.lua"
 "~/.config/nvim/lua" = "../neovim/nvim/lua"
 "~/.config/nvim/.neoconf.json" = "../neovim/nvim/.neoconf.json"
