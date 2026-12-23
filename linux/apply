@@ -15,8 +15,11 @@ if [[ -L "$HOME/.config/nvim" ]]; then
 fi
 
 # Read the Linux manifest without loading the enclosing macOS bootstrap.
-MISE_OVERRIDE_CONFIG_FILENAMES=workstation.mise.toml \
-  MISE_TRUSTED_CONFIG_PATHS="$profile" mise dotfiles apply --yes
+export MISE_OVERRIDE_CONFIG_FILENAMES=workstation.mise.toml
+export MISE_TRUSTED_CONFIG_PATHS="$profile"
+# Mise applies its own config first. Check all targets for conflicts before it writes.
+mise dotfiles apply --dry-run --yes >/dev/null
+mise dotfiles apply --yes
 
 # Ubuntu installs these tools under alternate names.
 mkdir -p "$HOME/.local/bin"
