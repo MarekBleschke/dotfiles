@@ -20,3 +20,9 @@ git clone git@github.com:MarekBleschke/dotfiles.git
 cd dotfiles
 ./bootstrap
 ```
+
+## Linux workstation
+
+Run `./linux/apply` as your regular user after installing the workstation packages and mise. The Linux manifest reuses the shared shell, Starship, tmux, Neovim, and OpenCode configuration. It includes a Zsh startup file that runs without Oh My Zsh, plus local copies of LazyVim's writable state files.
+
+The workstation Ansible playbook installs the Ubuntu tools and applies a committed revision of this profile. Use `mise install aqua:anomalyco/opencode aqua:astral-sh/uv` to install the Linux CLI tools when applying it by hand. Project runtimes are installed from the project's own mise configuration with `mise install`.

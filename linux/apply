@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $(uname -s) != Linux ]]; then
+  printf 'This profile is for Linux. Use ./bootstrap on macOS.\n' >&2
+  exit 1
+fi
+
+profile=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+cd "$profile"
+
+if [[ -L "$HOME/.config/nvim" ]]; then
+  printf 'Move the existing ~/.config/nvim symlink aside before applying this profile.\n' >&2
+  exit 1
+fi
+
+# Read the Linux manifest without loading the enclosing macOS bootstrap.
+MISE_OVERRIDE_CONFIG_FILENAMES=mise.linux.toml \
+  MISE_TRUSTED_CONFIG_PATHS="$profile" mise dotfiles apply --yes
+
+# Ubuntu installs these tools under alternate names.
+mkdir -p "$HOME/.local/bin"
+for pair in bat:batcat fd:fdfind; do
+  name=${pair%:*}
+  ubuntu_name=${pair#*:}
+  target="$HOME/.local/bin/$name"
+  if ! command -v "$name" >/dev/null && [[ -x "/usr/bin/$ubuntu_name" && ! -e "$target" && ! -L "$target" ]]; then
+    ln -s "/usr/bin/$ubuntu_name" "$target"
+    printf 'Created %s\n' "$target"
+  fi
+done
+
+# Seed per-machine files that LazyVim may update.
+for name in lazy-lock.json lazyvim.json; do
+  target="$HOME/.config/nvim/$name"
+  if [[ ! -e "$target" && ! -L "$target" ]]; then
+    cp --no-clobber "$profile/../neovim/nvim/$name" "$target"
+    printf 'Created %s\n' "$target"
+  fi
+done

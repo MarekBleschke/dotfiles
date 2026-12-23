@@ -1,0 +1,14 @@
+# Shell settings shared with the Mac.
+source "$HOME/.config/shell/zoptions.zsh"
+source "$HOME/.config/shell/envs.sh"
+source "$HOME/.config/shell/aliases.sh"
+source "$HOME/.config/shell/functions.sh"
+
+if [[ -f "$HOME/.localrc" ]]; then
+  source "$HOME/.localrc"
+fi
+
+autoload -Uz compinit
+compinit
+eval "$(zoxide init zsh)"
+source "$HOME/.config/shell/inits.sh"

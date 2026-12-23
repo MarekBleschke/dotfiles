@@ -13,7 +13,7 @@ Workstation bootstrapping and personal dotfiles managed by [mise](https://mise.j
 - System packages (brew formulae/casks) in `mise.toml` `[bootstrap.packages]`
 - Global tool versions (i.e. node, python, go) in `mise/config.toml`
 - Each tool has separate directory for its dotfiles
-- When adding a new dotfile, add its symlink mapping to `mise.toml` `[dotfiles]`
+- Add Mac dotfile mappings to `mise.toml` and Linux dotfile mappings to `linux/mise.linux.toml`. Keep shared settings in their existing tool directories.
 - Define cron jobs in `cron/install.sh` with unique markers and absolute executable paths
 - Use `shellcheck` for checking `./bootstrap` file
 - Don't write any tests
