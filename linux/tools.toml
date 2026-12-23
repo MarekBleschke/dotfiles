@@ -1,3 +1,4 @@
 [tools]
 "aqua:anomalyco/opencode" = "2.0.20"
 "aqua:astral-sh/uv" = "0.12.22"
+"aqua:tree-sitter/tree-sitter" = "0.26.13"

@@ -11,4 +11,8 @@ fi
 autoload -Uz compinit
 compinit
 eval "$(zoxide init zsh)"
-source "$HOME/.config/shell/inits.sh"
+if [[ -o zle ]]; then
+  source "$HOME/.config/shell/inits.sh"
+else
+  eval "$(mise activate zsh)"
+fi
