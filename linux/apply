@@ -52,3 +52,5 @@ for name in lazy-lock.json lazyvim.json; do
     printf 'Created %s\n' "$target"
   fi
 done
+
+/bin/sh "$profile/../install-skillshare"
