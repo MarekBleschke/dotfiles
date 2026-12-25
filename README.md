@@ -34,3 +34,12 @@ The workstation Ansible playbook reads the APT entries in `[bootstrap.packages]`
 ### Agent tools
 
 The Mac bootstrap and workstation playbook install the latest Claude Code and Codex CLI with their official installers when needed. Existing native installations and the Mac's Codex Homebrew cask keep their own update paths. The Mac bootstrap also installs Orca Desktop if it is missing. Set Orca’s update behavior under **Settings → General → Updates**. [Claude Code setup](https://code.claude.com/docs/en/setup) · [Codex CLI installation](https://github.com/openai/codex#readme) · [Orca updates](https://orca.dev/docs/install#updates)
+
+The Mac bootstrap and Linux profile also install Skillshare if needed. On a
+fresh profile, the bootstrap pulls the personal skills repository and syncs
+its skills to Claude Code and Codex. The machine needs Git read access to the
+skills repository. Set `SKILLSHARE_SKILLS_REPO` to use a different source.
+
+An existing Skillshare configuration and source checkout are reused as-is.
+Use `skillshare status -g` to inspect them and `skillshare pull -g` to update
+an existing source when you are ready to reconcile local changes.

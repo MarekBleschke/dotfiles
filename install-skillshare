@@ -1,0 +1,43 @@
+#!/bin/sh
+set -eu
+
+export PATH="$HOME/.local/bin:$PATH"
+config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/skillshare"
+repo="${SKILLSHARE_SKILLS_REPO:-git@github.com:MarekBleschke/skillshare-skills.git}"
+
+if ! command -v skillshare >/dev/null 2>&1; then
+  case "$(uname -s)" in
+    Darwin)
+      brew install skillshare
+      ;;
+    Linux)
+      installer=$(mktemp)
+      trap 'rm -f -- "$installer"' EXIT
+      curl -fsSL --retry 3 https://raw.githubusercontent.com/runkids/skillshare/main/install.sh -o "$installer"
+      INSTALL_DIR="$HOME/.local/bin" sh "$installer"
+      ;;
+    *)
+      printf 'Install Skillshare for this OS before applying these dotfiles.\n' >&2
+      exit 1
+      ;;
+  esac
+fi
+
+# Skillshare init can replace same-name skills from the remote. Use it only on a fresh setup.
+if [ -e "$config_dir/config.yaml" ] || [ -L "$config_dir/config.yaml" ]; then
+  exit 0
+fi
+if [ -e "$config_dir/skills" ] || [ -L "$config_dir/skills" ]; then
+  printf 'Existing Skillshare source at %s/skills. Set up its targets before rerunning.\n' "$config_dir" >&2
+  exit 1
+fi
+
+export GIT_TERMINAL_PROMPT=0
+export GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-ssh -o BatchMode=yes}"
+if ! git ls-remote --exit-code -- "$repo" HEAD >/dev/null; then
+  printf 'Grant this machine Git read access to the skills repository, then rerun the bootstrap.\n' >&2
+  exit 1
+fi
+
+# Start from the maintained skill set and use merge mode for the two CLI targets.
+skillshare init --remote "$repo" --no-copy --no-skill --targets claude,codex --mode merge </dev/null

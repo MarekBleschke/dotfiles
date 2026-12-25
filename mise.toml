@@ -32,6 +32,7 @@ run = 'if [ "$(uname -s)" = Darwin ]; then brew tap tobi/try https://github.com/
 run = '''
 if [ "$(uname -s)" = Darwin ]; then
   /bin/sh "{{ config_root }}/install-agent-clis" &&
+    /bin/sh "{{ config_root }}/install-skillshare" &&
     /bin/sh "{{ config_root }}/cron/install.sh" &&
     { [ -d /Applications/Orca.app ] || [ -d "$HOME/Applications/Orca.app" ] || brew install --cask stablyai/orca/orca; }
 fi
