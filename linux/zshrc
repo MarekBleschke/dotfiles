@@ -8,6 +8,8 @@ if [[ -f "$HOME/.localrc" ]]; then
   source "$HOME/.localrc"
 fi
 
+# User-installed completions; must be on fpath before compinit.
+fpath=("${XDG_DATA_HOME:-$HOME/.local/share}/zsh/site-functions" $fpath)
 autoload -Uz compinit
 compinit
 eval "$(zoxide init zsh)"
